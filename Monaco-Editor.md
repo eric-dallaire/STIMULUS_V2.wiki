@@ -1,6 +1,6 @@
 # Description 
 
-Monaco Editor sert a quoi dans le projet? Il permet de mettre de la couleur dans les exercices Python
+**Monaco Editor** - Quelle est sa fonction dans le projet ? Il permet d'ajouter de la coloration syntaxique aux exercices Python.
 
 # installé le NuGet
 
@@ -29,8 +29,26 @@ Voici un exemple d'utilisation de cette balise :
 
 Cette dernière va permettre d'initialiser une boite de texte servant à y mettre du code.
 
+### Paramétrer l'éditeur de code
+
 Mais il faut aussi initialiser les paramètres de l'éditeur de code. 
 
+Voici quelques exemple de ce qui peut être paramétrés :
+* Les couches automatiques ;
+* Le langages supporté par l'éditeur ;
+* Le thème (Sombre ou Clair)
 
+Voici un exemple de paramétrage de Monaco (Il faut mettre cette dernière dans le @code de votre composant Blazor) :
 
-Voici le dépôt Git que j'ai utilisé afin d'intégrer Monaco Editor dans le projet :  [LINK](https://github.com/serdarciplak/BlazorMonaco)
+```cs 
+private StandaloneEditorConstructionOptions EditorConstructionOptions(StandaloneCodeEditor editor)
+    {
+        return new StandaloneEditorConstructionOptions
+            {
+                AutomaticLayout = true,
+                Language = "python",
+                Theme = "vs-dark",
+                Value = texteDefaut
+            };
+    }
+```
