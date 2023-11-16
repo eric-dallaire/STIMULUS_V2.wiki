@@ -1,47 +1,57 @@
-# Comment faire une task qui surveille le crash d’API
+# Pourquoi ?
+
+Suite à des crash répété de l'App pool IIS, une problématique à été rencontrer. Il faut à chaque fois redémarré l'app pool à la main et une seule personne y a accès, il a été donc décider de créer un script qui surveille l'app pool tous les 10 secondes et si cette dernière crash
+
+# Comment faire le script ?
 
 Créé votre script qui surveillera le crash de l’API, 
 
 Le code d’erreur problématique c’est le 503 
+ 
+```powershell
+Import-Module WebAdministration
 
-## Le script 
+# Définir le nom de l'app pool à surveiller
+$AppPoolName = "nom-app-pool"
 
-    Import-Module WebAdministration
-
-    # Définir le nom de l'app pool à surveiller
-    $AppPoolName = "p22e1api-dev.dicjprojet"
-
-    function CheckAndRestartAppPool{
+function CheckAndRestartAppPool{
         try{
-            # Requête qui test la réponse de l'application Web
-            $HTTP_Request = [System.Net.WebRequest]::Create('https://p22e1api-dev-dicjprojet.cegepjonquiere.ca/api/Etudiants')
+        # First we create the request'.
+        $HTTP_Request = [System.Net.WebRequest]::Create('https://nom_site_web/')
 
-            # Récupère la réponse du site
-            $HTTP_Response = $HTTP_Request.GetResponse()
+        # We then get a response from the site.
+        $HTTP_Response = $HTTP_Request.GetResponse()
 
-            # Transfert la réponse en integrer
-            $HTTP_Status = [int]$HTTP_Response.StatusCode
+        # We then get the HTTP code as an integer.
+        $HTTP_Status = [int]$HTTP_Response.StatusCode
 
-            #Si le code retourné est 200 le site est OK
-            if ($HTTP_Status -eq 200) {
-                Write-Host "Site is OK!"
-            }
+        if ($HTTP_Status -eq 200) {
+            Write-Host "Site is OK!"
         }
-        # Récupère l'erreur si la création de requête n'a pas fonctionné
-        catch{
-            # Cherche dans la chaine de caractère si il y a l'erreur 503 si oui il redémarre l'app pool
-            if ($_ -like "*503*") { 
-              # Redémarre l'app pool
-              Restart-WebAppPool -Name $AppPoolName
-              Write-Host "Application Restarted"
-            }
-            #Write-Host $_
-        }
+        #elseif ($HTTP_Status -eq 503) {
+        #    Write-Host "API DOWn"
+        #}
     }
+    catch{
+        if ($_ -like "*503*") { 
+          Restart-WebAppPool -Name $AppPoolName
+          Write-Host "Application Restarted"
+        }
+        #Write-Host $_
+    }
+}
 
-    # Appel la fonction
+$nb = 0
+
+while ($nb -ne 29){
+    
+    Start-Sleep -Seconds 10
+
     CheckAndRestartAppPool
 
+    $nb = $nb + 1
+}
+```
 # Comment créer la Task
 
 1. Accéder au **Task Scheduler** sur votre serveur (DICJWIN01)
@@ -73,7 +83,3 @@ Le code d’erreur problématique c’est le 503
 8.  Settings 
 
 ![image](https://github.com/LouisSeranne/DICJ_Stimulus_A23/assets/89463262/13a1b4a2-0ed9-400e-9c1f-2c047c30b9e6)
-
-Voila maintenant vous avez un script qui redémarre votre App pool tous les 5 minutes
-
-
