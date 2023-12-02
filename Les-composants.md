@@ -189,7 +189,7 @@ Voyons voir comment les composants sont affichés.
 ```
 Nous bouclons sur une liste des composants dont la page est en session, ce qui nous assure de toujours afficher seulement les composants de la page où on regarde.
 
-Pour chacun des composants nous ajouter 3 boutons sur le haut spécialement pour le prof. Ses boutons sert à changer l'ordre du composant et à le supprimer.
+Pour chacun des composants sont ajouter 3 boutons sur le haut spécialement pour le prof. Ses boutons sert à changer l'ordre du composant et à le supprimer.
 
 Pour chaque composant créer, on vérifie son type et on lui passe un paramètre spécial nommé _Reference_ qui se trouve dans chaque composant.
 
@@ -315,9 +315,4 @@ Lors du clique sur la flèche du haut, l'ordre du composant sera échanger avec 
 ```
 Elle gère aussi si elle est tout en haut de l'ordre où tout en bas, elle reste inchangé. Ce principe est le même pour la flèche du bas.
 
-```csharp 
-
-```
-```csharp 
-
-```
+2023 - écrit par Marc-Antoine Bouchard
