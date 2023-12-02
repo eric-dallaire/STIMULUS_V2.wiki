@@ -12,6 +12,7 @@ Draggable : Chaque noeud peut être déplacé individuellement où le prof le d�
 [Lien vers le draggable](https://medium.com/codex/blazor-webassembly-svg-drag-and-drop-e680769ac682)
 
 Rayon : C'est la grosseur du cercle. Le minimum est de 40 et son maximum est de 80.
+
 Type : Il y a deux type de noeud. Le noeud **STRUCTURE** est un noeud qui sert à catégoriser. Ce noeud ne contient pas de page contrairement au noeud **CONTENU** qui lui peux en posséder.
 
 Noeud Parent : La plupart des noeuds possède un noeud parent auxquels ils sont rattaché par un connector. La documentation du connector est disponible sur le github.
