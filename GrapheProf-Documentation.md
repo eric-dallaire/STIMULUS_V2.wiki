@@ -2,12 +2,12 @@
 
 ## Technologies utilisées :
 
-### StimulusAPI:
+### Stimulus:
 
  - SSHNET ([GitHub](https://github.com/sshnet/SSH.NET)) ([NuGet](https://www.nuget.org/packages/SSH.NET/2023.0.0?_src=template))
  - Serveur Linux (Ip: 10.10.10.100 ; Nom d'utilisateur: tech ; Mot de passe: jambon1723! ; Moyen de connexion : SSH) 
 
-### StimulusFrontEnd:
+### STIMULUS_V2:
  - [Draggable](https://github.com/ChuckD46/STIMULUS_V2/blob/dev/Client/Shared/Draggable.razor)
  - [Connector](https://github.com/ChuckD46/STIMULUS_V2/blob/dev/Client/Shared/NoeudComponents/Connector.razor)
  - [NoeudProf](https://github.com/ChuckD46/STIMULUS_V2/blob/dev/Client/Shared/NoeudComponents/NoeudsProf.razor)
