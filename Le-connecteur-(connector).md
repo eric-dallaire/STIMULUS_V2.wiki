@@ -93,6 +93,6 @@ Qui donnera au noeud un nouveau _Parent_ qui correspond au deuxième noeud cliqu
 
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/77787920/d46f9e5b-f7c2-4a1f-ac9e-01ce93c9db8a)
 
-On peut voir ici que le NoeudParent du noeud Noeud1 est devenu le noeud Structure !
+On peut voir ici que le NoeudParent du noeud Noeud1 est devenu le noeud Hello !
 
 2023 - écrit par Marc-Antoine Bouchard
