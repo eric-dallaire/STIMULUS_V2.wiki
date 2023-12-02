@@ -24,7 +24,7 @@ Voyons voir le code ..
         @if (Node.Type == NoeudType.CONTENU)
         {
             <foreignObject x="@((-Node.Rayon) )" y="@((Node.Rayon)/2 )" width="20" height="20">
-                <span title="Aller vers l'édition" class="oi oi-book" id="reLink" @onclick="DirectionPages"></span>
+                <span title="Aller vers l'édition" class="oi oi-book" id="reLink" @onclick="GoToEdit"></span>
             </foreignObject>
             <foreignObject x="@(Node.Rayon/2 )" y="@(Node.Rayon/2 )" width="20" height="20">
             <span title="Ajouter une nouvelle page à @Node.Nom" id="addNoeud" class="oi oi-plus" aria-hidden="true" @onclick="@(args => AjoutPage(Node.NoeudId))"></span>
@@ -46,7 +46,7 @@ Voyons voir le code ..
             <foreignObject x="@(Node.Rayon * 2 - Node.Rayon / 2 - 10 + offsetX - 15)" y="@(-180 + Node.Rayon / 2 + offsetY + 87)" width="20" height="20">
                 <span id="AssocierPage" title="Changer la page @pageAffichage.Ordre de noeud" class="oi oi-action-undo" aria-hidden="true" @onclick="@(e => ReLinkPage(pageAffichage))"></span>
             </foreignObject>
-            <foreignObject @onclick="@(e => DirectionPage(pageAffichage.PageId))" x="@(Node.Rayon * 2 - Node.Rayon / 2 - 10 + offsetX)" y="@(-180 + Node.Rayon / 2 + offsetY)" width="70" height="110" style="padding:5px;">
+            <foreignObject @onclick="@(e => GoToEditForPage(pageAffichage.PageId))" x="@(Node.Rayon * 2 - Node.Rayon / 2 - 10 + offsetX)" y="@(-180 + Node.Rayon / 2 + offsetY)" width="70" height="110" style="padding:5px;">
                 <span>#@pageAffichage.Ordre</span>
             </foreignObject>
 
@@ -69,7 +69,7 @@ Ce code permet d'afficher les icones de page sur le noeud lorsque le ModeDeVue e
     @if (Node.Type == NoeudType.CONTENU)
     {
         <foreignObject x="@((-Node.Rayon) )" y="@((Node.Rayon)/2 )" width="20" height="20">
-            <span title="Aller vers l'édition" class="oi oi-book" id="reLink" @onclick="DirectionPages"></span>
+            <span title="Aller vers l'édition" class="oi oi-book" id="reLink" @onclick="GoToEdit"></span>
         </foreignObject>
         <foreignObject x="@(Node.Rayon/2 )" y="@(Node.Rayon/2 )" width="20" height="20">
         <span title="Ajouter une nouvelle page à @Node.Nom" id="addNoeud" class="oi oi-plus" aria-hidden="true" @onclick="@(args => AjoutPage(Node.NoeudId))"></span>
@@ -95,7 +95,7 @@ Cette partie de code s'occupe d'afficher les deux boutons sur les nœuds où leu
     <foreignObject x="@(Node.Rayon * 2 - Node.Rayon / 2 - 10 + offsetX - 15)" y="@(-180 + Node.Rayon / 2 + offsetY + 87)" width="20" height="20">
         <span id="AssocierPage" title="Changer la page @pageAffichage.Ordre de noeud" class="oi oi-action-undo" aria-hidden="true" @onclick="@(e => ReLinkPage(pageAffichage))"></span>
     </foreignObject>
-    <foreignObject @onclick="@(e => DirectionPage(pageAffichage.PageId))" x="@(Node.Rayon * 2 - Node.Rayon / 2 - 10 + offsetX)" y="@(-180 + Node.Rayon / 2 + offsetY)" width="70" height="110" style="padding:5px;">
+    <foreignObject @onclick="@(e => GoToEditForPage(pageAffichage.PageId))" x="@(Node.Rayon * 2 - Node.Rayon / 2 - 10 + offsetX)" y="@(-180 + Node.Rayon / 2 + offsetY)" width="70" height="110" style="padding:5px;">
         <span>#@pageAffichage.Ordre</span>
     </foreignObject>
 
@@ -350,10 +350,10 @@ Pour le prof, il y a deux manière d'aller sur l'édition d'une page, la premiè
 
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/77787920/db7ac226-ddac-4daf-bea7-8fc0e62b557f)
 
-Lors du clique, un fonction est appelé nommé DirectionPages.
+Lors du clique, un fonction est appelé nommé GoToEdit.
 
 ```csharp 
- private async Task DirectionPages()
+ private async Task GoToEdit()
  {
      await sessionStorage.SetItemAsync<int>("idNoeud", Node.NoeudId);
 
@@ -391,7 +391,7 @@ Dans cet exemple, je veux me rendre directement par la page 3, je clique sur l'i
 Voici la fonction :
 
 ```csharp 
-private async void DirectionPage(int id)
+private async void GotToEditForPage(int id)
 {
     var getPage = await PageService.Get(id);
     var pageNoeud = getPage.Data;
