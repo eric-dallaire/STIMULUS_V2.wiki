@@ -38,7 +38,7 @@ Chaque composant possède son propre formulaire ajouté.
 
 Lorsque le bouton créer est cliquer, la fonction AddComposant est appelé.
 
-##AJOUTER UN COMPOSANT
+## AJOUTER UN COMPOSANT
 
 ```csharp 
  private async void AddComposant()
@@ -138,7 +138,7 @@ On peut voir ici le composant vidéo affiché.
 
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/77787920/8fa7224b-f793-4add-a4a0-485ee55d1930)
 
-##AFFICHER LES COMPOSANTS
+## AFFICHER LES COMPOSANTS
 
 Voyons voir comment les composants sont affichés.
 
