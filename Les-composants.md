@@ -223,7 +223,7 @@ Ici grâce au paramètre Reference que l'on donne au composant VideoComponent no
 
 ## SUPPRIMER UN COMPOSANT
 
-Lors de la suppression d'un composant, de la même manière que les pages, nous allons les réordonné par garder la continuité.
+Lors de la suppression d'un composant, de la même manière que les pages, nous allons les réordonné pour garder la continuité.
 
 ```csharp 
  private async void DeleteComposant(int id)
