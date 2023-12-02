@@ -195,7 +195,7 @@ Pour chaque composant créer, on vérifie son type et on lui passe un paramètre
 
 Le champ _Reference_ est crucial pour l'affichage des composants. C'est une "Foreign Key" universelle si on veut. Elle contient l'ID du bon type de composant dans sa table.
 
-Dans notre exemple plus haut, l'ID de Reference du composant est 1 et fait référence à VideoId dans la table video qui est de 1. Grâce à type dans la table composant nous dans quel table chercher.
+Dans notre exemple plus haut, l'ID de Reference du composant est 1 et fait référence à VideoId dans la table video qui est de 1. Grâce à type dans la table composant nous savons dans quel table chercher.
 
 Par exemple, je suis un composant dont mon type est image et dont mon id est 5. Je vais donc aller dans la table image grâce au type et aller chercher l'ImageId est de 5 grâce à la référence pour afficher **LA** bonne image. C'est important de comprendre ce concept car c'est là-dessus que tout est géré.
 
