@@ -401,7 +401,7 @@ private async void GotToEditForPage(int id)
     NavigationManager.NavigateTo("/ModifierPages");
 }
 ```
-Elle également le noeud en session pour l'affichage.
+Elle met également le noeud en session pour l'affichage.
 
 
 Voici ce que ça donne :
