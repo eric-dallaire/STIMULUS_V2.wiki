@@ -1,4 +1,4 @@
-# CRÉATION DES PAGES
+## CRÉATION DES PAGES
 
 Seul un professeur peux ajouter/supprimer et modifier des pages.
 
@@ -505,13 +505,3 @@ Le changement prend également l'ordre en compte donc, lorsqu'on supprime la pag
 Voir la documentation des composants.
 
 _2023 - écrit par Marc-Antoine Bouchard_
-
-```csharp 
-
-```
-```csharp 
-
-```
-```csharp 
-
-```
