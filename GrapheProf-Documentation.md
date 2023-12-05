@@ -36,6 +36,7 @@ Le graphe intégral peut-être déplacé ici
         Nodes = new();
         if (sessionStorage != null)
         {
+            //Permet de récupérer l'id du graphe sélectionné dans la session de l'utilisateur actif sur la pae  
             int idGraphe = await sessionStorage.GetItemAsync<int>("idGraphe");
 
             // Attendre 'idGraphe' pour ne pas etre 0 (utilise un timeout ou cancellation token = plus safe).
@@ -55,11 +56,70 @@ Le graphe intégral peut-être déplacé ici
 ```
 Le graphe actuel (et sa classe) permet la gestion de plusieurs choses, telles que :
  - L'ajout d'un nouveau nœud.
-
+```csharp
+public async Task SaveNouveauNoeud(Noeud noeud)
+    {
+        if (noeud != null)
+        {
+            await NoeudService.Create(noeud);
+            Console.WriteLine($"Nouveau noeud : {noeud.Nom}");
+        }
+    }
+```
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/88327796/a38971ff-e949-413b-bde9-3258483eb42e)
 
  - La suppression (cela supprime également les pages et composants qui peuvent être reliés à ce nœud).
+```csharp
+private async void SupprimerGraphe()
+    {
+        var result = await DialogService.Confirm("Êtes-vous sûr de vouloir supprimer ce graphe?", "Supprimer");
 
+        if (result.HasValue && result.Value)
+        {
+            var allNoeud = await NoeudService.GetAllFromGraph(await sessionStorage.GetItemAsync<int>("idGraphe"));
+            var noeuds = allNoeud.Data;
+
+            foreach (var noeudDelete in noeuds)
+            {
+                // Supprimer les pages associées au nœud
+                var allPage = await PageService.GetAllFromNoeud(noeudDelete.NoeudId);
+                var pages = allPage.Data;
+
+                if (pages != null)
+                {
+                    foreach (var pageDelete in pages)
+                    {
+                        var allComposant = await ComposantService.GetAllById(pageDelete.PageId);
+                        var composant = allComposant.Data;
+
+                        if (composant != null)
+                        {
+                            foreach (var composantDelete in composant)
+                            {
+                                await ComposantService.Delete(composantDelete.ComposantId);
+                            }
+                        }
+                        await PageService.Delete(pageDelete.PageId);
+                    }
+                    await NoeudService.Delete(noeudDelete.NoeudId);
+                }
+                foreach (var noeudDeleteParent in noeuds)
+                {
+                    await NoeudService.Delete(noeudDeleteParent.NoeudId);
+                }
+            }
+            // Supprimer le graphe
+            await GrapheService.Delete(await sessionStorage.GetItemAsync<int>("idGraphe"));
+            await OnGrapheDelete.InvokeAsync();
+            Rerender.TriggerGrapheDelete();
+            NavigationManager.NavigateTo("/");
+        }
+        else
+        {
+            NavigationManager.NavigateTo("/Graphe");
+        }
+    }
+```
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/88327796/cde098f2-e5a0-4929-a59b-a200f3f55a43)
 
  - Le changement du "Parent" du nœud : on peut supprimer la connexion puis le relier à un autre grâce au bouton présent.
@@ -84,10 +144,12 @@ Les nœuds de type structure ne peuvent pas avoir de page, il permette simplemen
 
 # Mode Vue étudiante
 
-Ce mode permet au prof d'avoir un aperçu de ce qu'auront les étudiants. Le graphe intégral peut-être déplacé ici 
+Ce mode permet au prof d'avoir un aperçu de ce qu'auront les étudiants, cette vue donne donc le même visuel que si c'était dans GrapheEtudiant. Le graphe intégral peut-être déplacé ici 
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/88327796/86908532-c079-4360-846d-1a9f92af4fc2)
 
 
 ## Informations supplémentaires
 
 Le code utilise un grand nombre de fonction [delegate](https://stackoverflow.com/questions/45201030/difference-between-action-and-delegate-instantiation-and-accessibility), les nœuds utilises des fonctions delegate pour se mettre a jour, se déplacé, être supprimé...
+
+2023 - écrit par Corentin Urlacher
