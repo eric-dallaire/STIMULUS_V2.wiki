@@ -92,7 +92,7 @@ public async Task SaveNouveauNoeud(Noeud noeud)
         }
     }
 ```
-![image](https://github.com/ChuckD46/STIMULUS_V2/assets/88327796/a38971ff-e949-413b-bde9-3258483eb42e)
+![image](https://github.com/ChuckD46/STIMULUS_V2/assets/88327796/fe78c464-f72d-44a0-8270-6a8c8b5ba9a8)
 
  - La suppression (cela supprime également les pages et composants qui peuvent être reliés à ce nœud).
 ```csharp
