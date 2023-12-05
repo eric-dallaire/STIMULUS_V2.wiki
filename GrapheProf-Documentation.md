@@ -15,10 +15,36 @@
 
 ## Le graphe propose 3 modes de visualisation, **édition ** - **gestion de page** - **vue étudiante** .
 
-Note : La couleur **jaune** correspond au mode sélectionné.
+
+```csharp
+ private void ModeDeVue(int v)
+    {
+        if (v == 1)
+        {
+            modeDeVuButtonPage = ButtonStyle.Warning;
+            modeDeVuButtonEdition = ButtonStyle.Primary;
+            modeDeVuButtonEtudiant = ButtonStyle.Primary;
+        }
+        else if (v == 2)
+        {
+            modeDeVuButtonPage = ButtonStyle.Primary;
+            modeDeVuButtonEdition = ButtonStyle.Warning;
+            modeDeVuButtonEtudiant = ButtonStyle.Primary;
+        }
+        else
+        {
+            modeDeVuButtonPage = ButtonStyle.Primary;
+            modeDeVuButtonEdition = ButtonStyle.Primary;
+            modeDeVuButtonEtudiant = ButtonStyle.Warning;
+        }
+        modeDeVue = v;
+        Console.WriteLine($"Mode de vu : {v}");
+    }
+
+```
+Note : La couleur **jaune** correspond au mode sélectionné. `ButtonStyle.Warning` est la couleur jaune et le type du bouton, il provient de `Radzen`
 
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/88327796/c9fe3cac-f848-456b-9c34-2c2735967613)
-
 
 # Mode édition du graphe:
 
