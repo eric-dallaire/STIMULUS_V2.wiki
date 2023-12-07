@@ -12,7 +12,7 @@
 
 ### Comment fonctionne le back-end du Dashboard ?
 
-Le service de Dashboard fonctionne comme un service classique. La logique est simple et le calcul s'effectue dans le service "DashboardService.cs" du côté serveur.
+Le service de Dashboard fonctionne comme un service classique. La logique est simple et le calcul s'effectue dans le service `DashboardService.cs` du côté serveur.
 Ci-dessous, voici les trois fonctions qui permettent le fonctionnement de Dashboard actuellement.
  
 ```csharp
@@ -39,7 +39,9 @@ public async Task<APIResponse<double>> CalculerSommePtsGroupe(string professeurI
     }
 }
 ```
-La première fonction ci-dessus et concrètement une fonction SQL adapte pour être utilisé en C#, elle permet ici d'obtenir la somme des points d'un groupe. Deux paramètres lui sont passes, car le Dashboard et adapte en fonction du professeur. Cela permet d'obtenir des valeurs qui concerne seulement les groupes appartenant à ce professeur précisément.
+La première fonction ci-dessus et concrètement une fonction SQL adapte pour être utilisé en Csharp, elle permet ici d'obtenir la somme des points d'un groupe. Deux paramètres lui sont passés, car le Dashboard est adapté en fonction du professeur. Cela permet d'obtenir des valeurs qui concerne seulement les groupes appartenant à ce professeur précisément.
+
+***
 
 ```csharp
 public async Task<APIResponse<double>> CalculerSommePtsEtudiant(string codeDA, int groupeId)
@@ -66,6 +68,8 @@ public async Task<APIResponse<double>> CalculerSommePtsEtudiant(string codeDA, i
 ```
 
 La seconde fonction consiste à calculer la somme des points d'un étudiant en fonction de son groupe. Cela permet d'obtenir le total de points qu'un étudiant a obtenu. Encore une fois le "GroupeId" doit lui être donné pour que le calcul par la suite soit pertinent.
+
+***
 
 ```csharp
 public async Task<APIResponse<double>> CalculerPourcentage(int groupeId, string codeDa, string professeurIdentifiant)
@@ -95,6 +99,8 @@ public async Task<APIResponse<double>> CalculerPourcentage(int groupeId, string 
 ```
 
 Dans cette dernière fonction, on utilise simplement les deux autres valeurs récupérer pour calculer un pourcentage de progression de l'étudiant. Le problème de ce fonctionnement est qu'il faut passer à chaque fois les paramètres "int groupeId, string codeDa, string professeurIdentifiant".
-Par conséquent, dans le Front-end, il faut utiliser d'autres services comme celui d'étudiant pour récupérer plusieurs données à la fois afin de les afficher dans un graphique.
+Par conséquent, dans le Front-end, il faut utiliser d'autres services comme celui de étudiant pour récupérer plusieurs données à la fois afin de les afficher dans un graphique.
 
-2023 - Nathanael Quedoc & Guillaume Blais
+***
+
+2023 - Nathanaël Quédoc
