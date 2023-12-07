@@ -96,3 +96,5 @@ public async Task<APIResponse<double>> CalculerPourcentage(int groupeId, string 
 
 Dans cette dernière fonction, on utilise simplement les deux autres valeurs récupérer pour calculer un pourcentage de progression de l'etudiant. La problème de ce fonctionnement est qu'il faut passer a chaque fois les paramètres "int groupeId, string codeDa, string professeurIdentifiant".
 Par conséquent, dans le Front-end, il faut utiliser d'autres services comme celui de etudiant pour récupérer plusieurs données a la fois afin de les afficher dans un graphique.
+
+2023 - Nathanael Quedoc & Guillaume Blais
