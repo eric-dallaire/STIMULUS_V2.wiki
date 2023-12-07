@@ -12,7 +12,7 @@
 
 ### Comment fonctionne le back-end du Dashboard ?
 
-Le service de Dashboard fonctionne comme un service classique. La logique est simple et le calcul s'effectue dans le service "PageEtudiantService cs" du côté serveur.
+Le service de Dashboard fonctionne comme un service classique. La logique est simple et le calcul s'effectue dans le service "DashboardService.cs" du côté serveur.
 Ci-dessous, voici les trois fonctions qui permettent le fonctionnement de Dashboard actuellement.
  
 ```csharp
