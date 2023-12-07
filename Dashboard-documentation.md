@@ -67,7 +67,7 @@ public async Task<APIResponse<double>> CalculerSommePtsEtudiant(string codeDA, i
 }
 ```
 
-La seconde fonction consiste à calculer la somme des points d'un étudiant en fonction de son groupe. Cela permet d'obtenir le total de points qu'un étudiant a obtenu. Encore une fois le "GroupeId" doit lui être donné pour que le calcul par la suite soit pertinent.
+La seconde fonction consiste à calculer la somme des points d'un étudiant en fonction de son groupe. Cela permet d'obtenir le total de points qu'un étudiant a obtenu. Encore une fois le `GroupeId` doit lui être donné pour que le calcul par la suite soit pertinent.
 
 ***
 
@@ -98,7 +98,7 @@ public async Task<APIResponse<double>> CalculerPourcentage(int groupeId, string 
 }
 ```
 
-Dans cette dernière fonction, on utilise simplement les deux autres valeurs récupérer pour calculer un pourcentage de progression de l'étudiant. Le problème de ce fonctionnement est qu'il faut passer à chaque fois les paramètres "int groupeId, string codeDa, string professeurIdentifiant".
+Dans cette dernière fonction, on utilise simplement les deux autres valeurs récupérer pour calculer un pourcentage de progression de l'étudiant. Le problème de ce fonctionnement est qu'il faut passer à chaque fois les paramètres `int groupeId, string codeDa, string professeurIdentifiant`.
 Par conséquent, dans le Front-end, il faut utiliser d'autres services comme celui de étudiant pour récupérer plusieurs données à la fois afin de les afficher dans un graphique.
 
 ***
