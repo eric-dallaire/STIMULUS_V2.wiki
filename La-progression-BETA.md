@@ -135,7 +135,7 @@ BEGIN
     JOIN Groupe_Etudiant ge ON g.GroupeId = ge.GroupeId;
 END;
 ```
-Ce trigger est déclencher lorsqu'un professeur ajoute un noeud dans son graph. Pour tous les étudinats du groupe associé, une nouvelle instance entre ce nouveau noeud et les étudiants est créer, permettant de suivre la progression normalement.
+Ce trigger est déclencher lorsqu'un professeur ajoute un noeud dans son graph. Pour tous les étudiants du groupe associé, une nouvelle instance entre ce nouveau noeud et les étudiants est créer, permettant de suivre la progression normalement.
 
 Également, lorsqu'un étudiant est ajouté à un groupe même si plusieurs noeuds sont déjà créer, une instance est créer entre le nouvel étudiant et tous les noeuds du graphe associé. Cela permet au professeur même après un oublie, d'ajouter un étudiant en milieu de session sans corrompre la progression de tous les autres étudiants.
 
