@@ -306,5 +306,70 @@ Lorsque le graph est désactivé, tous les enfatns deviennet bloqué par la prog
 Les filtres seront à ajuster à votre guise.
 
 
+Lorsque qu'un status change, les enfants se mettre à jour selon le status de leur parent et ainsi de suite, suivant la boucle.
 
 
+## LA VUE ÉTUDIANTE
+
+![image](https://github.com/ChuckD46/STIMULUS_V2/assets/77787920/ec2b5f50-161d-425b-80e5-6a9b8c62f99b)
+
+La vue étudiante côté prof permet de voir la progression de chaque étudiant en temps réelle.
+
+elle s'appuie sur le même principe que pour les étudiants mais au lieu de charger les status d'un seul étudiant, elle charge le status de l'étudiant sélectionné.
+
+```csharp
+private async Task GetDataGroupe()
+{
+    var eleve = await GroupeEtudiantService.GetAllStudentForGroup(await sessionStorage.GetItemAsync<int>("idGroupe"));
+    var etudiants = eleve.Data;
+
+    foreach (var etudiant in etudiants)
+    {
+        var responseEtudiant = await EtudiantService.Get(etudiant.CodeDA);
+        var etudiantGroupe = responseEtudiant.Data;
+
+        // Vérifiez si l'étudiantGroupe est non null avant de l'ajouter à la liste
+        if (etudiantGroupe != null)
+        {
+            listEtudiant.Add(etudiantGroupe.Identifiant);
+        }
+    }
+    etudiant = listEtudiant.FirstOrDefault();
+    await sessionStorage.SetItemAsync<string>("daEtudiant", etudiant);
+}
+
+private async Task OnValueChanged(object value)
+{
+    // Mettre à jour la valeur de l'étudiant dans le stockage de session
+    await sessionStorage.SetItemAsync<string>("daEtudiant", etudiant);
+    await OnEtudiantChanged.InvokeAsync();
+    Rerender.TriggerEtudiantChanged();
+}
+```
+
+Ces fonctions permettent de gérer quel étudiant est actuellement sélectionné pour charger les bons status. 
+
+```csharp
+private async Task GetDataNoeudEtudiant()
+{
+    try
+    {
+        var etudiantData = await NoeudEtudiantService.GetByNoeudAndDa(Node.NoeudId, await sessionStorage.GetItemAsync<string>("daEtudiant"));
+
+        if (etudiantData != null)
+        {
+            noeudEtudiant = etudiantData.Data;
+            UpdateChildrenColors();
+        }
+        else
+            UpdateChildrenColors();
+    }
+    catch { }
+}
+```
+
+Cette fonction en appelé par la suite pour géré les couleurs.
+NB : Le prof ne peut pas modifier le status des _Noeud_Etudiant_ et ne peut influencer le progression. Il peut simplement l'observé.
+
+
+2023 - Marc-Antoine Bouchard
