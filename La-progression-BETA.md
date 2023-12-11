@@ -90,7 +90,173 @@ BEGIN
 END;
 ```
 
-Cette fonction permet lors du changement de status dans _Noeud_ de mettre le même status dans _Noeud_Etudiant_ pour toutes les instances de ce noeud.
+Ce trigger permet lors du changement de status dans _Noeud_ de mettre le même status dans _Noeud_Etudiant_ pour toutes les instances de ce noeud.
+
+Il est également possible pour le prof de bloquer le noeud initial (status de 0). Dans ce cas de figure le graph passe DÉSACTIVER et TOUS les noeuds seront bloqués, devenant inaccessible.
+
+## CRÉATION DU LIEN NOEUD/NOEUD_ETUDIANT
+
+Il y a aussi un deuxième trigger
+
+```sql
+CREATE TRIGGER TRG_AfterInsertNoeud
+ON Noeud
+AFTER INSERT
+AS
+BEGIN
+    -- Insertion des étudiants dans Noeud_Etudiant
+    INSERT INTO Noeud_Etudiant (NoeudId, CodeDA, Status)
+    SELECT i.NoeudId, ge.CodeDA, i.Status
+    FROM inserted i
+    JOIN Graphe g ON i.GrapheId = g.GrapheId
+    JOIN Groupe_Etudiant ge ON g.GroupeId = ge.GroupeId;
+END;
+```
+Ce trigger est déclencher lorsqu'un professeur ajoute un noeud dans son graph. Pour tous les étudinats du groupe associé, une nouvelle instance entre ce nouveau noeud et les étudiants est créer, permettant de suivre la progression normalement.
+
+Également, lorsqu'un étudiant est ajouté à un groupe même si plusieurs noeuds sont déjà créer, une instance est créer entre le nouvel étudiant et tous les noeuds du graphe associé. Cela permet au professeur même après un oublie, d'ajouter un étudiant en milieu de session sans corrompre la progression de tous les autres étudiants.
+
+##  LE SYSTÈME DE CHANGEMENT DE STATUS.
+
+Lorsque que graph est chargé côté étudiant, un fonction est appelé permettant de vérifier le status et de l'update au besoin.
+
+```csharp
+private async Task CheckStatus(Noeud noeud)
+{
+    var graphe = await GrapheService.Get(await sessionStorage.GetItemAsync<int>("idGraphe"));
+
+    loading = true;
+    try
+    {
+        // Récupérer tous les nœuds enfants du nœud parent
+        var childrenNodesResponse = await NoeudService.GetAllById(noeud.NoeudId);
+
+        var childrenNodes = childrenNodesResponse.Data;
+
+        var parentNoeudEtudiant = await NoeudEtudiantService.GetByNoeudAndDa(noeud.NoeudId, await sessionStorage.GetItemAsync<string>("idConnexion"));
+
+        foreach (var childNode in childrenNodes)
+        {
+            var childNoeudEtudiant = await NoeudEtudiantService.GetByNoeudAndDa(childNode.NoeudId, await sessionStorage.GetItemAsync<string>("idConnexion"));
+
+            if (graphe.Data.Status == GrapheStatus.DESACTIVER)
+            {
+                if (parentNoeudEtudiant.Data.Status == 0)
+                {
+                    if (childNoeudEtudiant.Data.Status == 1)
+                    {
+                        childNoeudEtudiant.Data.Status = 1;
+                    }
+                    else
+                        childNoeudEtudiant.Data.Status = 5; // Bloqué par le prof
+                }
+                else if (parentNoeudEtudiant.Data.Status == 5)
+                {
+                    if (childNoeudEtudiant.Data.Status == 1)
+                    {
+                        childNoeudEtudiant.Data.Status = 1;
+                    }
+                    else
+                        childNoeudEtudiant.Data.Status = 5;
+                }
+                await NoeudEtudiantService.Update(childNoeudEtudiant.Data.Noeud_EtudiantId, childNoeudEtudiant.Data);
+                StateHasChanged();
+            }
+            else
+            {
+                if (childNoeudEtudiant.Data != null)
+                {
+                    if (parentNoeudEtudiant.Data.Status == 4 && childNode.Type == NoeudType.STRUCTURE && childNoeudEtudiant.Data.Status == 2)
+                    {
+
+                        childNoeudEtudiant.Data.Status = 4; // Bloqué par le prof
+
+                        await NoeudEtudiantService.Update(childNoeudEtudiant.Data.Noeud_EtudiantId, childNoeudEtudiant.Data);
+                    }
+
+
+                    else if (parentNoeudEtudiant.Data.Status == 1) // si la parent est bloqué par le prof
+                    {
+                        if (childNoeudEtudiant.Data.Status == 1) // et quer les enfants sont aussi bloqué par le prof
+                        {
+                            childNoeudEtudiant.Data.Status = 1; // Bloqué par le prof
+                        }
+                        else // sinon
+                            childNoeudEtudiant.Data.Status = 5; // bloqué par la progression
+                    }
+
+                    else if (parentNoeudEtudiant.Data.Status == 5) // si le parent est bloqué par la progression
+                    {
+                        if (childNoeudEtudiant.Data.Status != 1) // Et que le prof n'a pas bloqué le noeud
+                        {
+                            childNoeudEtudiant.Data.Status = 5; // les enfants sont bloqué par la progression
+                        }
+                    }
+                    else if (parentNoeudEtudiant.Data.Status == 2) // Si le parent est non  complété
+                    {
+                        if (childNoeudEtudiant.Data.Status == 1) // Si l'enfant est bloqué par le prof
+                        {
+                            childNoeudEtudiant.Data.Status = 1; // Bloqué par le prof
+                        }
+                        else
+                        {
+                            childNoeudEtudiant.Data.Status = 5; // Bloqué par la progression
+                        }
+                    }
+                    //OUVERTURE DE NOEUD ENFANT        
+                    else if (parentNoeudEtudiant.Data.Status == 4 && childNoeudEtudiant.Data.Status == 4) // si le parent et l'enfant son complétés
+                    {
+                        childNoeudEtudiant.Data.Status = 4; // l'enfant est complété
+                    }
+
+                    else if (parentNoeudEtudiant.Data.Status == 4) // Si le parent est Complété
+                    {
+                        if (childNoeudEtudiant.Data.Status == 1) // Si l'enfant est bloqué par le prof
+                        {
+                            childNoeudEtudiant.Data.Status = 1; // reste bloqué
+                        }
+                        else
+                        {
+                            childNoeudEtudiant.Data.Status = 2; // si non il est non complété
+                        }
+                    }
+                    else if (parentNoeudEtudiant.Data.Status == 0 && childNoeudEtudiant.Data.Status == 4) // si la parent est bloqué par le prof
+                    {
+                        if (childNoeudEtudiant.Data.Status == 1) // et quer les enfants sont aussi bloqué par le prof
+                        {
+                            childNoeudEtudiant.Data.Status = 1; // Bloqué par le prof
+                        }
+                        else // sinon
+                            childNoeudEtudiant.Data.Status = 4; // bloqué par la progression
+                    }
+                    else if (parentNoeudEtudiant.Data.Status == 0) // si la parent est bloqué par le prof
+                    {
+                        if (childNoeudEtudiant.Data.Status == 1) // et quer les enfants sont aussi bloqué par le prof
+                        {
+                            childNoeudEtudiant.Data.Status = 1; // Bloqué par le prof
+                        }
+                        else // sinon
+                            childNoeudEtudiant.Data.Status = 2; // bloqué par la progression
+                    }
+                }
+                await NoeudEtudiantService.Update(childNoeudEtudiant.Data.Noeud_EtudiantId, childNoeudEtudiant.Data); // Update chaque enfants du noeud parents
+                StateHasChanged();
+            }
+        }
+        loading = false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Erreur : {ex}");
+        }
+}
+```
+
+Cette fonction fait office de grand filtre permettant à chaque noeud d'avoir un status spécial selon son parent. Pour chaque noeud passé en paramètre, il vérifie son noeud parent direct et changera son status au besoin.
+
+Voici les filtres simplifier :
+
+
 
 
 
