@@ -280,16 +280,27 @@ Cette fonction fait office de grand filtre permettant à chaque noeud d'avoir un
 Voici les filtres simplifié (à noté qu'il lui passe un noeud en paramètres et les les chiffres en parenthèse signifie le status dans _Noeud_Etudiant_) :
 
 Lorsque ton noeud parent est bloqué par la progression(5), tu es bloqué par la progression(5)
+
 Lorsque ton noeud parent est bloqué par le prof(1), tu es bloqué par la progression(5)
+
 Lorsque ton noeud parent est Non consulté(2), tu es bloqué par la progression(5)
+
 Lorsque ton noeud parent est En cours(3), tu es bloqué par la progression(5)
+
 Lorsque ton noeud parent est Complété(4), tu es Non consulté
+
 Lorsque ton noeud parent est bloqué par la progression(5), tu es bloqué par la progression(5)
+
 Lorsque ton noeud parent est bloqué par la progression(5), tu es bloqué par la progression(5)
+
 Lorsque ton noeud parent est le noeud inital(0) et que tu n'es pas bloqué par le prof(1), tu es Non consulté(2)
+
 Lorsque ton noeud parent est le noeud inital(0) et que tu es bloqué par le prof(1), tu es bloqué par la progression(5)
+
 Lorsque ton noeud parent est Complété et que tu es un noeud de Type STRUCTURE, tu es Complété(4)
+
 Lorsque le graph est désactivé, tous les enfatns deviennet bloqué par la progression(5) sauf ceux bloqué par le prof(1)
+
 
 
 Les filtres seront à ajuster à votre guise.
