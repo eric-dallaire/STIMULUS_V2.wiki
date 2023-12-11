@@ -94,6 +94,29 @@ Ce trigger permet lors du changement de status dans _Noeud_ de mettre le même s
 
 Il est également possible pour le prof de bloquer le noeud initial (status de 0). Dans ce cas de figure le graph passe DÉSACTIVER et TOUS les noeuds seront bloqués, devenant inaccessible.
 
+```csharp
+private async Task LockAndUnlockedGraphe(Noeud noeud)
+{
+    if (graphe.Status == GrapheStatus.ACTIVER)
+    {
+        var result = await DialogService.Confirm("Êtes vous sûr de vouloir bloquer ce graphe ? Cette action entrainera une réinitialisation de la progression pour ce graphe.", "Bloquer le graphe: " + graphe.Nom);
+        if (result.HasValue && result.Value)
+        {
+            graphe.Status = GrapheStatus.DESACTIVER;
+            await GrapheService.Update(graphe.GrapheId, graphe);
+        }    
+    }
+    else
+    {
+            graphe.Status = GrapheStatus.ACTIVER;
+            await GrapheService.Update(graphe.GrapheId, graphe);         
+    }
+    await OnStatusUpdated.InvokeAsync();
+    Rerender.TriggerNoeudProf();
+    StateHasChanged();
+}
+```
+
 ## CRÉATION DU LIEN NOEUD/NOEUD_ETUDIANT
 
 Il y a aussi un deuxième trigger
@@ -254,9 +277,22 @@ private async Task CheckStatus(Noeud noeud)
 
 Cette fonction fait office de grand filtre permettant à chaque noeud d'avoir un status spécial selon son parent. Pour chaque noeud passé en paramètre, il vérifie son noeud parent direct et changera son status au besoin.
 
-Voici les filtres simplifier :
+Voici les filtres simplifié (à noté qu'il lui passe un noeud en paramètres et les les chiffres en parenthèse signifie le status dans _Noeud_Etudiant_) :
+
+Lorsque ton noeud parent est bloqué par la progression(5), tu es bloqué par la progression(5)
+Lorsque ton noeud parent est bloqué par le prof(1), tu es bloqué par la progression(5)
+Lorsque ton noeud parent est Non consulté(2), tu es bloqué par la progression(5)
+Lorsque ton noeud parent est En cours(3), tu es bloqué par la progression(5)
+Lorsque ton noeud parent est Complété(4), tu es Non consulté
+Lorsque ton noeud parent est bloqué par la progression(5), tu es bloqué par la progression(5)
+Lorsque ton noeud parent est bloqué par la progression(5), tu es bloqué par la progression(5)
+Lorsque ton noeud parent est le noeud inital(0) et que tu n'es pas bloqué par le prof(1), tu es Non consulté(2)
+Lorsque ton noeud parent est le noeud inital(0) et que tu es bloqué par le prof(1), tu es bloqué par la progression(5)
+Lorsque ton noeud parent est Complété et que tu es un noeud de Type STRUCTURE, tu es Complété(4)
+Lorsque le graph est désactivé, tous les enfatns deviennet bloqué par la progression(5) sauf ceux bloqué par le prof(1)
 
 
+Les filtres seront à ajuster à votre guise.
 
 
 
