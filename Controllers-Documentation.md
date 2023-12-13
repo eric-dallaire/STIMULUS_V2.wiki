@@ -1,5 +1,7 @@
 # Blazor WebAssembly Core Hosted Application Controllers
 
+[Voir la vidéos sur les services](https://youtu.be/YpxsTTE1w7c)
+
 In a Blazor WebAssembly Core Hosted application, controllers play a crucial role in handling HTTP requests and providing endpoints for `client-side Services` Blazor components to interact with the `server-side Services`. This documentation will guide you through creating and working with controllers in your application.
 
 ## 1. Controller Basics
