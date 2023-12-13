@@ -1,7 +1,7 @@
 ## LA PROGRESSION
 _Ceci est une version beta expérimentale de la progression._
 
-[Voir la vidéo explicative de la progression](https://www.youtube.com/watch?v=xIBZQgBhQBM&ab_channel=Dahakar)
+[Voir la vidéo explicative de la progression](https://youtu.be/f2qho3EhCfs)
 
 La progression se base sur un système de status qui est unique à chaque noeud et à chaque étudiant du groupe.
 
