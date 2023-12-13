@@ -1,5 +1,7 @@
 ## CRÉATION DES PAGES
 
+[Voir la vidéo explicative des pages](https://www.youtube.com/watch?v=1XirVI5pdVI&ab_channel=Dahakar)
+
 Seul un professeur peux ajouter/supprimer et modifier des pages.
 
 Le professeur peut gérer sa gestion des pages depuis le graphe dans la vue nommé "GESTION DE PAGES".
