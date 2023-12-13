@@ -1,5 +1,7 @@
 ## UN COMPOSANT, C'EST QUOI ?
 
+[Lien de la vidéo sur les composants](https://youtu.be/5qkp7f6lB2M)
+
 Un composant est une forme de contenu ajouter par le prof dans ses pages. Il y en a plusieurs sorte. La vidéo, l'image, le bloc de texte, la référence, l'exercice et le code. Chacun ayant son propre affichage et totalement modifiable par le professeur.
 
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/77787920/fa0fcd86-5c7d-44c4-b5f9-aa71c9df7983)
