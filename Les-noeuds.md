@@ -1,5 +1,7 @@
 ## QU'EST-CE QU'UN NOEUD ?
 
+[Voir la vidéo sur les noeuds](https://youtu.be/pIC4V0Nw5Sg)
+
 Un noeud est un objet SVG sous forme de cercle avec lequel le professeur peut structurer un cours sous forme "d'arbre de compétence". Un noeud a plusieurs utilités et sert à composer le graph et peut dans certains cas, contenir des pages.
 
 ![image](https://github.com/ChuckD46/STIMULUS_V2/assets/77787920/fddeabc9-621b-40f2-93c8-3bb9ba8ad0dc)
