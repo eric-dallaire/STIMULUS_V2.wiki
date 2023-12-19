@@ -94,3 +94,22 @@ Exemple d'utilisation:
 ./start.sh NomConteneur
 ```
 **Il faut *impérativement* un NomConteneur dans la commande**
+
+# Mise à jour de Python
+Lors d'une mise à jour de Python, l'interpréteur risque de ne plus fonctionner.
+Dans ce cas, il faut changer le fichier start.sh comme ceci :
+* start.sh :
+```
+container_name=$1
+timeout 300 ./container.sh "$container_name"
+docker rm -f "$container_name"
+```
+et faire exécuter une ligne python simple, comme `print("Hello World!")`. Ceci permettra de mettre à jour Python pour toutes les prochaines exécutions.
+
+N'oubliez pas de restaurer le fichier start.sh comme ceci :
+* start.sh :
+```
+container_name=$1
+timeout 3 ./container.sh "$container_name"
+docker rm -f "$container_name"
+```
