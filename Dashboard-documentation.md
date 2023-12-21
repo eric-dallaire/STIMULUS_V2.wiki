@@ -2,17 +2,156 @@
 
 ## Front-end
 
-```csharp
-<p> mettre des exemples de code
+Le front-end du Dashboard est développé en utilisant le framework Blazor. Ci-dessous, vous trouverez des explications détaillées sur la structure et le fonctionnement du code.
+
+### Interface utilisateur
+La première partie du code concerne l'interface utilisateur, avec un message de bienvenue pour les professeurs.
+
+```html
+<div class="container text-center">
+    <h1 class="custom-home-title">Bienvenue sur Stimulus!</h1>
+    <div class="teacher-info-container">
+        <div class="container text-center">
+            <p class="lead custom-home-subtitle">Vous êtes un Professeur</p>
+        </div>
+    </div>
+</div>
+```
+### Tableau de bord principal
+
+La section principale du tableau de bord est structurée avec un conteneur central, un titre, et un menu déroulant pour sélectionner un groupe.
+
+```html
+<div class="box-display" style="background-color: transparent;">
+    <RadzenText TextStyle="TextStyle.DisplayH3" class="custom-home-title" Style="text-decoration:underline">Tableau de bord</RadzenText>
+
+    <!-- Dropdown pour sélectionner le groupe -->
+    <div class="mb-3 custom-dropdown">
+        <label for="ddlGroupes" class="form-label, lead custom-home-subtitle">Sélectionnez un groupe :</label>
+        <select class="form-select" id="ddlGroupes" @onchange="OnGroupeSelectionChange">
+            @foreach (var groupe in groupeProf)
+            {
+                <option value="@groupe.GroupeId">@groupe.Nom</option>
+            }
+        </select>
+    </div>
 ```
 
-* tips 1
+### Configuration des graphiques
+
+Ensuite, le code gère l'affichage des graphiques en fonction de la progression des étudiants.
+
+```html
+@if (progression != null && progression.Length > 0)
+{
+    <!-- Carte de configuration avec des options -->
+    <div class="col-sm-12 col-lg-6 offset-lg-3 my-5">
+        <RadzenCard class="w-100 mb-4">
+            <RadzenCheckBox @bind-Value="@showDataLabels" Name="dataLabels"></RadzenCheckBox>
+            <RadzenLabel class="lead custom-home-subtitle" Text="Afficher les étiquettes de données" For="dataLabels" Style="margin-left: 8px; vertical-align: middle;" />
+            <RadzenCheckBox @bind-Value="@smooth" Name="smooth" Style="margin-left: 8px;"></RadzenCheckBox>
+            <RadzenLabel class="lead custom-home-subtitle, rz-mr-6" Text="Lisser les graphiques" For="smooth"/>
+        </RadzenCard>
+    </div>
+
+    <div class="row">
+        <!-- Graphique en secteurs (Pie chart) -->
+        <div class="col-sm-11 col-lg-5 my-5">
+            <RadzenChart>
+                <RadzenPieSeries Data="@progression" Title="Student" CategoryProperty="Student" ValueProperty="Progression">
+                    <RadzenSeriesDataLabels Visible="@showDataLabels" />
+                </RadzenPieSeries>
+            </RadzenChart>
+        </div>
+
+        <!-- Graphique en aires (Area chart) -->
+        <div class="col-sm-11 col-lg-5 my-5">
+            <RadzenChart>
+                <RadzenAreaSeries Smooth="@smooth" Data="@progression" CategoryProperty="Student" Title="Progression" ValueProperty="Progression" RenderingOrder="1">
+                    <RadzenSeriesDataLabels Visible="@showDataLabels" />
+                </RadzenAreaSeries>
+            </RadzenChart>
+        </div>
+    </div>
+}
+else
+{
+    <p class="lead">Veuillez créer un groupe et des pages pour utiliser le tableau de bord</p>
+}
+</div>
+```
+
+### Logique côté code
+
+Le code C# dans la section @code gère la configuration, la récupération des données, et la mise à jour de l'interface.
+
+```csharp
+ try
+        {
+            // Récupérer l'identifiant du professeur depuis le stockage de session
+            string professeurIdentifiant = await sessionStorage.GetItemAsync<string>("idConnexion");
+
+            // Récupérer la liste des groupes pour le professeur
+            var groupe = await GroupeService.GetAllForTeacher(professeurIdentifiant);
+            groupeProf = groupe.Data.ToList();
+
+            // Récupérer la liste des étudiants pour le groupe sélectionné
+            var eleveResponse = await GroupeEtudiantService.GetAllStudentForGroup(selectedGroupeId);
+            var etudiants = eleveResponse.Data;
+
+            // Initialiser la liste des données
+            List<DataItem> dataItems = new List<DataItem>();
+
+            // Parcourir chaque étudiant et récupérer la progression
+            foreach (var etudiant in etudiants)
+            {
+                try
+                {
+                    // Appeler le service pour calculer la progression
+                    var response = await DashBoardService.CalculerPourcentage(selectedGroupeId, etudiant.CodeDA, professeurIdentifiant);
+                    dataItems.Add(new DataItem { Student = etudiant.CodeDA, Progression = response.Data });
+                }
+                catch (Exception ex)
+                {
+                    // Gérer l'exception, par exemple, imprimer le message d'erreur
+                    Console.WriteLine($"Erreur lors du calcul pour {etudiant.CodeDA}: {ex.Message}");
+                }
+            }
+
+            // Affecter les données à la variable de progression
+            progression = dataItems.ToArray();
+
+            // Forcer la mise à jour du composant
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            // Gérer l'exception, par exemple, imprimer le message d'erreur
+            Console.WriteLine($"Erreur lors de la mise à jour de la progression : {ex.Message}");
+        }
+```
+Cette structure permet d'afficher dynamiquement les graphiques en fonction des données récupérées depuis le back-end, avec plusieurs try catch pour 
+éviter des erreurs.
+
+
+```csharp
+ 
+    async Task OnGroupeSelectionChange(ChangeEventArgs e)
+    {
+        // Mettre à jour le groupe sélectionné
+        selectedGroupeId = Convert.ToInt32(e.Value.ToString());
+        await UpdateProgression();
+    }
+```
+
+Ce mini bout de code permet au professeur connecter de pouvoir choisir le groupe qu'il veut en fonction de ce qui est disponible dans la bd
+
 
 ## Back-end
 
 ### Comment fonctionne le back-end du Dashboard ?
 
-Le service de Dashboard fonctionne comme un service classique. La logique est simple et le calcul s'effectue dans le service `DashboardService.cs` du côté serveur.
+Le service de Dashboard fonctionne comme un service classique. La logique est simple et le calcul s'effectue dans le service `PageEtudiantService.cs` du côté serveur.
 Ci-dessous, voici les trois fonctions qui permettent le fonctionnement de Dashboard actuellement.
  
 ```csharp
