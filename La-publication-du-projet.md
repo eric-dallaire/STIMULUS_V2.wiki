@@ -1,5 +1,7 @@
 # Voici le fichier de Publication
 
+Pour publier l'application Stimulus_V2 vous devez publier la solution **SERVER !**
+
 Voici à quoi votre fichier de publication (.PublishSettings) doit ressembler :
 
 ```xml
@@ -16,11 +18,13 @@ Voici à quoi votre fichier de publication (.PublishSettings) doit ressembler :
     userName="CEGEPJONQUIERE\2132535"/>
 </publishData>
 ```
-**publishUrl **: Lien du serveur, dans l'exemple c'est DICJWIN01 ;
+**publishUrl**: Lien du serveur, dans l'exemple c'est DICJWIN01 ;
 
 **msdeploySite** : C'est l'App Pool IIS ;
 
-**destinationAppUrl **: C'est l'URL du site
+**destinationAppUrl**: C'est l'URL du site
+
+**userName** : Nom du compte qui doit publié, dans l'exemple c'est le compte de l'élève 2132535
 
 # Problèmes possibles 
 
