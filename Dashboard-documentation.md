@@ -243,3 +243,4 @@ Par conséquent, dans le Front-end, il faut utiliser d'autres services comme cel
 ***
 
 2023 - Nathanaël Quédoc
+2023 - Guillaume Blais
