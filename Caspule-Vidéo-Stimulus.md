@@ -6,7 +6,7 @@ _NB : Le visionnement de ses vidéos est facultatif mais fortement recommandé p
 
 1. [Utilisation normale de Stimulus]( https://youtu.be/PecoPC8mXjo)
 
-2. [Les servcices et swagger](https://youtu.be/YpxsTTE1w7c)
+2. [Les servcices et swagger](https://youtu.be/q3hQmQmli2Y)
 
 3. [Les cours, groupes et créer un graphe](https://youtu.be/jhPjgv6FpPg)
 
