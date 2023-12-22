@@ -10,7 +10,7 @@ Packages:
 * Serilog.Extensions.Logging
 * Serilog.Sinks.Console 
 
-## Utilisation:
+
 ### Intégration de Serilog dans le serveur
 Program.cs:
 ```cs
@@ -80,7 +80,7 @@ Liste des niveaux de logging selon la documentation de Serilog:
       { "Name": "Console" }
     ],
     "Enrich": [ "FromLogContext", "WithThreadId", "WithClassName" ]
-  }
+      
 
 ```
 
