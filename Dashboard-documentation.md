@@ -251,6 +251,6 @@ la progression se base sur un système de status pour définir si un noeud est c
 ![image](https://github.com/eric-dallaire/STIMULUS_V2/assets/77787920/90c7df26-fb91-4c64-be2f-6d966ed8a755)
 
 
-
+2023 - Marc-Antoine Bouchard
 2023 - Nathanaël Quédoc
 2023 - Guillaume Blais
