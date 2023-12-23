@@ -242,5 +242,15 @@ Par conséquent, dans le Front-end, il faut utiliser d'autres services comme cel
 
 ***
 
+## Idée de Dashboard (analyse)
+
+_Voir la vidéo sur la progression avant_
+
+la progression se base sur un système de status pour définir si un noeud est complété. Un dashboard pourrait être réalisé pour voir le nombre de noeuds de status 4 (complété) par étudiant. On pourrait aussi calculer la moyenne des noeuds complétés de tous les étudiants d'un groupe précis.
+
+![image](https://github.com/eric-dallaire/STIMULUS_V2/assets/77787920/90c7df26-fb91-4c64-be2f-6d966ed8a755)
+
+
+
 2023 - Nathanaël Quédoc
 2023 - Guillaume Blais
